@@ -2,7 +2,8 @@
 
 *Tanish Sahu, Gautham Das, Shubham Sharma, Nishant Singh, Mudit Batra, Shrikant Venkataramani, Vasu Sharma*
 
-**Pocket FM** · [`shubham.s@pocketfm.com`](mailto:shubham.s@pocketfm.com)
+**Pocket FM** · [`shubham.s@pocketfm.com`](mailto:shubham.s@pocketfm.com), [`tanishsahu512@gmail.com`](mailto:tanishsahu512@gmail.com)
+
 
 > This repository accompanies the paper **"SAGA: Script-to-Audio-Generation-Agent"** and hosts the audio demos and evaluation material referenced therein.
 
@@ -105,4 +106,4 @@ Human mastering still holds the edge in subjective ratings (widest gap on SFX qu
 
 ## Contact
 
-For questions about the paper or demos, reach out to **[shubham.s@pocketfm.com](mailto:shubham.s@pocketfm.com)**.
+For questions about the paper or demos, reach out to **[shubham.s@pocketfm.com](mailto:shubham.s@pocketfm.com)**, **[tanishsahu512@gmail.com](mailto:tanishsahu512@gmail.com)**.
