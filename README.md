@@ -2,8 +2,7 @@
 
 *Tanish Sahu, Gautham Das, Shubham Sharma, Nishant Singh, Mudit Batra, Shrikant Venkataramani, Vasu Sharma*
 
-**Pocket FM** · [`shubham.s@pocketfm.com`](mailto:shubham.s@pocketfm.com), [`tanishsahu512@gmail.com`](mailto:tanishsahu512@gmail.com)
-
+**Pocket FM**
 
 > This repository accompanies the paper **"SAGA: Script-to-Audio-Generation-Agent"** and hosts the audio demos and evaluation material referenced therein.
 
@@ -34,64 +33,68 @@ To bridge this gap, we present **SAGA (Script-to-Audio-Generation-Agent)**, a no
 
 ## Overview
 
-SAGA transforms a raw script into a professionally mastered audio-drama episode through **three sequential lanes**:
+SAGA turns a script into a mixed audio drama in three stages. It uses words in the script as timing cues. Once the dialogue is generated, those words tell SAGA where to place sounds in the episode.
 
-| Lane | Stage | What it does |
-|------|-------|--------------|
-| **Lane A** | Multi-Agent Script Analysis | Agentic creative director: character casting, sequence segmentation, narrative extraction, SFX/BGM design, and a word-anchored intensity curve (0–10). |
-| **Lane B** | Generating & Placing Audio Layers | Renders dialogue (TTS), BGM & SFX (text-to-audio), and aligns everything to a global **episode clock** using word-level anchors. |
-| **Lane C** | Layering, Mixing & Mastering | Per-layer processing, scene-intensity-driven levels, loudness normalization to −16 LUFS / −1.5 dBTP (EBU R128), delivered as a 48 kHz, 24-bit stereo master. |
+| Stage | What SAGA does | Output |
+|---|---|---|
+| **A · Plan the scene** | Casts voices, marks speaker turns and emotions, and chooses words to cue music and effects. It also scores how the scene’s intensity changes on a 0–10 scale. | An annotated script and a sound plan. |
+| **B · Generate and align** | Generates dialogue, music, ambience, and effects. It locates the cue words in the rendered speech to give each sound a start time. | Separate tracks aligned on one episode timeline. |
+| **C · Mix and master** | Balances the tracks around the dialogue and adjusts music and ambience levels as the scene’s intensity changes. | A 48 kHz, 24-bit stereo episode mastered to −16 LUFS with a −1.5 dBTP peak ceiling. |
 
-```
-          ┌─────────── LANE A ───────────┐   ┌────────── LANE B ──────────┐   ┌──── LANE C ────┐
- Script → │ Casting · Segmentation ·     │ → │ TTS · SFX/BGM generation · │ → │ Mix & Master → │ → Mastered Audio
-          │ Narrative · SFX/BGM ·        │   │ Episode Clock & Mapping    │   │ (−16 LUFS)     │
-          │ Intensity extraction         │   │                            │   │                │
-          └──────────────────────────────┘   └────────────────────────────┘   └────────────────┘
+**Follow one cue.** Suppose the script reads “I heard a knock.” The diagram shows how the sound effect lands on *knock*, even if the actor pauses before the word.
+
+```mermaid
+flowchart TD
+    cue["A · Mark the word 'knock' as a cue"]
+    cue --> voice["B · Render the line and locate 'knock'"]
+    cue --> effect["B · Generate the knock sound"]
+    voice --> timing["Place the effect at the word’s timestamp"]
+    effect --> timing
+    timing --> mix["C · Balance the knock with the voice and music"]
 ```
 
 ---
 
 ## Key Contributions
 
-- **A Holistic, Automated End-to-End Production Pipeline** — a novel agentic three-lane structure that replicates the comprehensive workflow of a professional sound engineer, from script to complete mastered file.
-- **Empirical Validation Against Professional Human Mixing** — SAGA delivers compelling audio dramas more *consistently* than the traditional human-in-the-loop approach, at the same quality across multiple aesthetic evaluation metrics.
-- **Democratization & Turnaround Optimization** — reduces end-to-end production from hours to minutes and removes the need for deep domain expertise, making it viable for both experts and novices.
+- **From script to stereo master.** SAGA brings casting, dialogue synthesis, sound design, and mixing into one workflow. A writer can start with a script and produce a finished episode without manually assembling the tracks.
+- **Sound cues tied to dialogue.** SAGA marks cue words before generating speech, then uses their timestamps in the spoken performance to place music and effects. This lets the timing follow the actor’s delivery.
+- **Music that follows the scene.** SAGA uses changes in dramatic intensity to shape music and ambience levels. It adjusts the music against the loudness of the voice near scripted peaks.
 
 ---
 
 ## Evaluation
 
-### Objective (Meta Audiobox-Aesthetics, 1–10)
+SAGA produced an episode in about **18 minutes**, compared with **11 hours** for the human team. Automated scores favored SAGA on three of four measures. In a separate listening study, professional sound engineers rated the human mixes higher on all seven dimensions. The [paper (PDF)](./SAGA_Script_to_Audio_Generation.pdf) reports the full comparison.
 
-SAGA is competitive with human mastering on every axis and **significantly leads on Production Complexity**, while being **more consistent** across episodes (std. dev. ~2× smaller than human on every axis).
+### Production time per episode
 
-- **Content Enjoyment (CE)**, **Content Usefulness (CU)**: SAGA matches or exceeds human on 3 of 4 axes.
-- **Production Complexity (PC)**: largest gap, **+0.99** in SAGA's favor.
-- Evaluated over **35 episodes**.
+Creating the audio layers accounted for the largest time saving. The human team spent about eight hours generating and treating voices and selecting sounds and music. SAGA generated the layers in about 12 minutes.
 
-### Production Time per Episode (Human vs. SAGA)
+| Production stage | Human team | SAGA |
+|---|---:|---:|
+| Script analysis | 2 h | 5 min |
+| Audio layer creation | 8 h | 12 min |
+| Layering, mixing, and mastering | 1 h | 1 min |
+| **Total per episode** | **~11 h** | **~18 min** |
 
-| Pipeline lane | Human | SAGA | Speedup |
-|---|---|---|---|
-| Script analysis | 2 h | 5 min | 25× |
-| Audio layer creation | 8 h | 12 min | 40× |
-| Layering, mix & master | 1 h | 1 min | 60× |
-| **Total / episode** | **~11 h** | **~18 min** | **~40×** |
+### Automated audio scores
 
-### Subjective Ratings by Professional Sound Engineers
+Meta Audiobox-Aesthetics scored 35 episodes per workflow on a 1–10 scale. SAGA scored higher on **content enjoyment**, **production quality**, and **production complexity**, and matched human masters on **content usefulness**. The largest difference was **0.99 points for production complexity**. Across episodes, SAGA’s scores had roughly half the standard deviation of the human masters’ scores on each measure.
 
-| Dimension | Human Mastered (mean ± 95% CI) | SAGA (mean ± 95% CI) |
-|---|---|---|
-| Overall Audio Quality | 7.48 ± 0.21 | 5.56 ± 0.24 |
-| Music Quality | 6.90 ± 0.27 | 5.38 ± 0.29 |
-| Music Mood Mapping | 6.66 ± 0.36 | 5.22 ± 0.32 |
-| SFX Quality | 6.86 ± 0.32 | 4.58 ± 0.23 |
-| SFX Sync / Timing | 7.28 ± 0.24 | 5.78 ± 0.36 |
-| Mix Balance | 6.92 ± 0.25 | 5.40 ± 0.25 |
-| Audio Levels | 7.24 ± 0.26 | 6.12 ± 0.26 |
+### Professional listening study
 
-Human mastering still holds the edge in subjective ratings (widest gap on SFX quality), but SAGA attains a **consistent, broadcast-ready level** at a fraction of the time and human effort. Closing this residual gap is a clear direction for future work.
+Sound engineers gave human masters their largest advantage on **sound-effect quality** (2.28 points) and their smallest on **audio levels** (1.12 points). Each entry below gives the mean rating ± the margin of its 95% confidence interval.
+
+| Listening dimension | Human masters | SAGA |
+|---|---:|---:|
+| Overall audio quality | 7.48 ± 0.21 | 5.56 ± 0.24 |
+| Music quality | 6.90 ± 0.27 | 5.38 ± 0.29 |
+| Fit between music and scene mood | 6.66 ± 0.36 | 5.22 ± 0.32 |
+| Sound-effect quality | 6.86 ± 0.32 | 4.58 ± 0.23 |
+| Sound-effect timing | 7.28 ± 0.24 | 5.78 ± 0.36 |
+| Mix balance | 6.92 ± 0.25 | 5.40 ± 0.25 |
+| Audio levels | 7.24 ± 0.26 | 6.12 ± 0.26 |
 
 ---
 
@@ -106,4 +109,4 @@ Human mastering still holds the edge in subjective ratings (widest gap on SFX qu
 
 ## Contact
 
-For questions about the paper or demos, reach out to **[shubham.s@pocketfm.com](mailto:shubham.s@pocketfm.com)**, **[tanishsahu512@gmail.com](mailto:tanishsahu512@gmail.com)**.
+For questions about the paper or demos, email [Shubham Sharma](mailto:shubham.s@pocketfm.com) or [Tanish Sahu](mailto:tanishsahu512@gmail.com).
