@@ -97,7 +97,7 @@ Human mastering still holds the edge in subjective ratings (widest gap on SFX qu
 
 ## Models & Tools Used
 
-- **LLM script analysis** — Gemini 3.5 Flash, Claude Opus 4.8
+- **LLM script analysis** — Gemini 3.8 Flash, Claude Opus 5.5
 - **Text-to-Speech** — ElevenLabs (Eleven v3)
 - **Text-to-Audio (SFX & BGM)** — Stable Audio 3
 - **Loudness / metering** — pyloudnorm, EBU R128
