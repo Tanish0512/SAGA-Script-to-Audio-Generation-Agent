@@ -10,14 +10,9 @@
 
 ## 🎧 Audio Demos
 
-**Demo Video:**
-
-👉 **[[SAGA Tool Demo](https://drive.google.com/drive/folders/1koVvTT2N-gqDN7z9PEmyDyRRDP-lS4yK)]**
-
-
 **Listen to the SAGA-mastered vs. human-mastered samples here:**
 
-👉 **[[SAGA Audios](https://drive.google.com/drive/folders/1QsQFsWKpQGwSLchmC2yfGcwXMCR-_Pvx)]**
+👉 **[[SAGA Audios](https://drive.google.com/drive/u/0/folders/1FUscUIcCP4a6MhGs8yivgI7eP3sTINq2)]**
 
 The evaluated audios range in duration from **5 to 15 minutes** (average ~8 min) and span multiple aesthetic and production dimensions.
 
